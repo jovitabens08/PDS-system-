@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}PDS Intelligence Hub{% endblock %}</title>
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'dashboard/css/main.css' %}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-mark">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M3 6h18M3 12h18M3 18h18"/>
+        <circle cx="8" cy="6" r="2" fill="currentColor"/>
+        <circle cx="16" cy="12" r="2" fill="currentColor"/>
+        <circle cx="10" cy="18" r="2" fill="currentColor"/>
+      </svg>
+    </div>
+    <div>
+      <div class="logo-name">PDS Hub</div>
+      <div class="logo-tagline">Food Security Analytics</div>
+    </div>
+  </div>
+
+  <div class="nav-section-label">Analysis</div>
+  <a href="{% url 'index' %}" class="nav-item {% if request.resolver_match.url_name == 'index' %}active{% endif %}">
+    <svg viewBox="0 0 20 20" fill="currentColor"><path d="M2 10a8 8 0 018-8v8h8a8 8 0 11-16 0z"/><path d="M12 2.252A8.014 8.014 0 0117.748 8H12V2.252z"/></svg>
+    Dashboard
+  </a>
+  <a href="{% url 'reports' %}" class="nav-item {% if request.resolver_match.url_name == 'reports' %}active{% endif %}">
+    <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M6 2a2 2 0 00-2 2v12a2 2 0 002 2h8a2 2 0 002-2V7.414A2 2 0 0015.414 6L12 2.586A2 2 0 0010.586 2H6zm2 10a1 1 0 10-2 0v3a1 1 0 102 0v-3zm2-3a1 1 0 011 1v5a1 1 0 11-2 0v-5a1 1 0 011-1zm4-1a1 1 0 10-2 0v7a1 1 0 102 0V8z" clip-rule="evenodd"/></svg>
+    Reports
+  </a>
+  <a href="{% url 'correlation' %}" class="nav-item {% if request.resolver_match.url_name == 'correlation' %}active{% endif %}">
+    <svg viewBox="0 0 20 20" fill="currentColor"><path d="M2 11a1 1 0 011-1h2a1 1 0 011 1v5a1 1 0 01-1 1H3a1 1 0 01-1-1v-5zM8 7a1 1 0 011-1h2a1 1 0 011 1v9a1 1 0 01-1 1H9a1 1 0 01-1-1V7zM14 4a1 1 0 011-1h2a1 1 0 011 1v12a1 1 0 01-1 1h-2a1 1 0 01-1-1V4z"/></svg>
+    Correlation
+  </a>
+  <a href="{% url 'alerts' %}" class="nav-item {% if request.resolver_match.url_name == 'alerts' %}active{% endif %}">
+    <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/></svg>
+    Alerts
+  </a>
+
+  <div class="nav-section-label" style="margin-top:24px;">SDG Goals</div>
+  <div class="sdg-badges">
+    <span class="sdg-badge sdg1">SDG 1<br><small>No Poverty</small></span>
+    <span class="sdg-badge sdg2">SDG 2<br><small>Zero Hunger</small></span>
+  </div>
+
+  <div class="sidebar-footer">
+    <div class="footer-label">Data sources</div>
+    <div class="footer-sources">FCI · OGD India · Census</div>
+  </div>
+</nav>
+
+<div class="main-wrap">
+  <header class="topbar">
+    <button class="hamburger" onclick="document.getElementById('sidebar').classList.toggle('open')">
+      <svg viewBox="0 0 20 20" fill="currentColor" width="20" height="20"><path fill-rule="evenodd" d="M3 5h14a1 1 0 010 2H3a1 1 0 010-2zm0 4h14a1 1 0 010 2H3a1 1 0 010-2zm0 4h14a1 1 0 010 2H3a1 1 0 010-2z"/></svg>
+    </button>
+    <div class="topbar-title">{% block page_title %}Dashboard{% endblock %}</div>
+    <div class="topbar-controls">
+      <select id="globalYear" class="ctrl-select" onchange="window.onYearChange && onYearChange(this.value)">
+        <option value="2023-24">FY 2023-24</option>
+        <option value="2022-23">FY 2022-23</option>
+        <option value="2021-22">FY 2021-22</option>
+        <option value="2020-21">FY 2020-21</option>
+        <option value="2019-20">FY 2019-20</option>
+      </select>
+      <select id="globalGrain" class="ctrl-select" onchange="window.onGrainChange && onGrainChange(this.value)">
+        <option value="all">All Grains</option>
+        <option value="rice">Rice</option>
+        <option value="wheat">Wheat</option>
+        <option value="coarse">Coarse Cereals</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="content">
+    {% block content %}{% endblock %}
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="{% static 'dashboard/js/main.js' %}"></script>
+{% block extra_scripts %}{% endblock %}
+</body>
+</html>

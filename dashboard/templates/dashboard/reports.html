@@ -1,0 +1,53 @@
+{% extends 'dashboard/base.html' %}
+{% block title %}Reports — PDS Intelligence Hub{% endblock %}
+{% block page_title %}Analytical Reports{% endblock %}
+
+{% block content %}
+<div class="chart-grid two-col">
+  <div class="chart-card">
+    <div class="chart-header">
+      <div class="chart-title">FCI central stock vs buffer norm (MT)</div>
+      <div class="chart-legend">
+        <span class="leg-item"><span class="leg-dot" style="background:#1D9E75"></span>Closing stock</span>
+        <span class="leg-item"><span class="leg-dot" style="background:#E24B4A; border-style:dashed"></span>Buffer norm</span>
+      </div>
+    </div>
+    <div class="chart-wrap" style="height:270px"><canvas id="fciChart"></canvas></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-header">
+      <div class="chart-title">Yearly efficiency improvement by state category</div>
+    </div>
+    <div class="chart-wrap" style="height:270px"><canvas id="effTrendChart"></canvas></div>
+  </div>
+</div>
+
+<div class="chart-grid two-col">
+  <div class="chart-card">
+    <div class="chart-header">
+      <div class="chart-title">Beneficiary coverage: AAY vs PHH households</div>
+      <div class="chart-legend">
+        <span class="leg-item"><span class="leg-dot" style="background:#1D9E75"></span>AAY</span>
+        <span class="leg-item"><span class="leg-dot" style="background:#378ADD"></span>PHH</span>
+      </div>
+    </div>
+    <div class="chart-wrap" style="height:250px"><canvas id="hhChart"></canvas></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-header"><div class="chart-title">ePoS adoption &amp; ONORC transactions</div></div>
+    <div class="chart-wrap" style="height:250px"><canvas id="eposChart"></canvas></div>
+  </div>
+</div>
+
+<div class="chart-card full-width">
+  <div class="chart-header"><div class="chart-title">Key analytical findings</div></div>
+  <div id="findingsPanel" class="findings-panel"></div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+{% load static %}
+<script src="{% static 'dashboard/js/reports.js' %}"></script>
+{% endblock %}

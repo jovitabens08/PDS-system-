@@ -1,0 +1,33 @@
+{% extends 'dashboard/base.html' %}
+{% block title %}Alerts — PDS Intelligence Hub{% endblock %}
+{% block page_title %}Inefficiency Alerts{% endblock %}
+
+{% block content %}
+<div class="chart-grid two-col">
+  <div class="chart-card">
+    <div class="chart-header"><div class="chart-title">Alert severity distribution</div></div>
+    <div class="chart-wrap" style="height:220px"><canvas id="severityChart"></canvas></div>
+  </div>
+  <div class="chart-card">
+    <div class="chart-header"><div class="chart-title">Top 10 states by leakage</div></div>
+    <div class="chart-wrap" style="height:220px"><canvas id="top10Chart"></canvas></div>
+  </div>
+</div>
+
+<div class="chart-card full-width">
+  <div class="chart-header">
+    <div class="chart-title">Regional inefficiency alerts</div>
+    <div class="alert-filter">
+      <button class="filter-btn active" onclick="filterAlerts('all', this)">All</button>
+      <button class="filter-btn" onclick="filterAlerts('critical', this)">Critical</button>
+      <button class="filter-btn" onclick="filterAlerts('warning', this)">Warning</button>
+    </div>
+  </div>
+  <div id="alertContainer"></div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+{% load static %}
+<script src="{% static 'dashboard/js/alerts.js' %}"></script>
+{% endblock %}

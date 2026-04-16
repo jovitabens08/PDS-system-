@@ -1,0 +1,166 @@
+{% extends 'dashboard/base.html' %}
+{% block title %}Dashboard — PDS Intelligence Hub{% endblock %}
+{% block page_title %}Overview Dashboard{% endblock %}
+
+{% block content %}
+<!-- KPI Row -->
+<div class="kpi-grid" id="kpiGrid">
+  <div class="kpi-card" id="kpi-alloc">
+    <div class="kpi-icon kpi-icon-green">
+      <svg viewBox="0 0 20 20" fill="currentColor"><path d="M3 1a1 1 0 000 2h1.22l.305 1.222a.997.997 0 00.01.042l1.358 5.43-.893.892C3.74 11.846 4.632 14 6.414 14H15a1 1 0 000-2H6.414l1-1H14a1 1 0 00.894-.553l3-6A1 1 0 0017 3H6.28l-.31-1.243A1 1 0 005 1H3z"/></svg>
+    </div>
+    <div class="kpi-body">
+      <div class="kpi-label">Total Allocation</div>
+      <div class="kpi-value" id="val-alloc">—</div>
+      <div class="kpi-sub">Million metric tonnes</div>
+    </div>
+  </div>
+  <div class="kpi-card" id="kpi-off">
+    <div class="kpi-icon kpi-icon-blue">
+      <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/></svg>
+    </div>
+    <div class="kpi-body">
+      <div class="kpi-label">Total Offtake</div>
+      <div class="kpi-value" id="val-off">—</div>
+      <div class="kpi-sub">Million metric tonnes</div>
+    </div>
+  </div>
+  <div class="kpi-card" id="kpi-eff">
+    <div class="kpi-icon kpi-icon-teal">
+      <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.293 9.707a1 1 0 010-1.414l4-4a1 1 0 011.414 0l4 4a1 1 0 01-1.414 1.414L11 7.414V15a1 1 0 11-2 0V7.414L6.707 9.707a1 1 0 01-1.414 0z"/></svg>
+    </div>
+    <div class="kpi-body">
+      <div class="kpi-label">Efficiency Rate</div>
+      <div class="kpi-value" id="val-eff">—</div>
+      <div class="kpi-sub">Offtake / allocation</div>
+    </div>
+  </div>
+  <div class="kpi-card" id="kpi-leak">
+    <div class="kpi-icon kpi-icon-amber">
+      <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z"/></svg>
+    </div>
+    <div class="kpi-body">
+      <div class="kpi-label">Leakage Estimate</div>
+      <div class="kpi-value" id="val-leak">—</div>
+      <div class="kpi-sub">Unaccounted allocation</div>
+    </div>
+  </div>
+  <div class="kpi-card" id="kpi-ben">
+    <div class="kpi-icon kpi-icon-purple">
+      <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z"/></svg>
+    </div>
+    <div class="kpi-body">
+      <div class="kpi-label">Beneficiaries</div>
+      <div class="kpi-value" id="val-ben">—</div>
+      <div class="kpi-sub">NFSA covered persons</div>
+    </div>
+  </div>
+  <div class="kpi-card" id="kpi-fps">
+    <div class="kpi-icon kpi-icon-red">
+      <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4 4a2 2 0 012-2h8a2 2 0 012 2v12a1 1 0 110 2h-3a1 1 0 01-1-1v-2a1 1 0 00-1-1H9a1 1 0 00-1 1v2a1 1 0 01-1 1H4a1 1 0 110-2V4z"/></svg>
+    </div>
+    <div class="kpi-body">
+      <div class="kpi-label">Active FPS Shops</div>
+      <div class="kpi-value" id="val-fps">—</div>
+      <div class="kpi-sub">Fair Price Shops</div>
+    </div>
+  </div>
+</div>
+
+<!-- Charts Row 1 -->
+<div class="chart-grid two-col">
+  <div class="chart-card">
+    <div class="chart-header">
+      <div class="chart-title">State-wise allocation vs offtake</div>
+      <div class="chart-legend">
+        <span class="leg-item"><span class="leg-dot" style="background:#1D9E75"></span>Allocation</span>
+        <span class="leg-item"><span class="leg-dot" style="background:#9FE1CB"></span>Offtake</span>
+      </div>
+    </div>
+    <div class="chart-wrap" style="height:300px"><canvas id="stateBarChart"></canvas></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-header">
+      <div class="chart-title">Leakage rate by state (%)</div>
+      <div class="chart-legend">
+        <span class="leg-item"><span class="leg-dot" style="background:#E24B4A"></span>&gt;12% critical</span>
+        <span class="leg-item"><span class="leg-dot" style="background:#EF9F27"></span>6–12% moderate</span>
+        <span class="leg-item"><span class="leg-dot" style="background:#639922"></span>&lt;6% good</span>
+      </div>
+    </div>
+    <div class="chart-wrap" style="height:300px"><canvas id="leakChart"></canvas></div>
+  </div>
+</div>
+
+<!-- Charts Row 2 -->
+<div class="chart-grid two-col">
+  <div class="chart-card">
+    <div class="chart-header">
+      <div class="chart-title">Multi-year allocation vs offtake trend</div>
+      <div class="chart-legend">
+        <span class="leg-item"><span class="leg-dot" style="background:#1D9E75"></span>Allocation</span>
+        <span class="leg-item"><span class="leg-dot" style="background:#378ADD"></span>Offtake</span>
+        <span class="leg-item"><span class="leg-dot" style="background:#EF9F27"></span>Gap</span>
+      </div>
+    </div>
+    <div class="chart-wrap" style="height:250px"><canvas id="trendChart"></canvas></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-header">
+      <div class="chart-title">Grain type distribution</div>
+      <div class="chart-legend">
+        <span class="leg-item"><span class="leg-dot" style="background:#1D9E75"></span>Rice</span>
+        <span class="leg-item"><span class="leg-dot" style="background:#378ADD"></span>Wheat</span>
+        <span class="leg-item"><span class="leg-dot" style="background:#EF9F27"></span>Coarse</span>
+      </div>
+    </div>
+    <div class="chart-wrap" style="height:250px"><canvas id="donutChart"></canvas></div>
+  </div>
+</div>
+
+<!-- Charts Row 3 -->
+<div class="chart-grid two-col">
+  <div class="chart-card">
+    <div class="chart-header">
+      <div class="chart-title">Per-capita entitlement vs actual receipt (kg/month)</div>
+    </div>
+    <div class="chart-wrap" style="height:220px"><canvas id="entitleChart"></canvas></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-header"><div class="chart-title">SDG progress tracker</div></div>
+    <div id="sdgPanel" class="sdg-panel"></div>
+  </div>
+</div>
+
+<!-- State Table -->
+<div class="chart-card full-width">
+  <div class="chart-header">
+    <div class="chart-title">State performance overview</div>
+    <input type="text" id="tableSearch" placeholder="Search state…" class="table-search" oninput="filterTable(this.value)" />
+  </div>
+  <div class="table-wrap">
+    <table class="data-table" id="stateTable">
+      <thead>
+        <tr>
+          <th onclick="sortTable(0)">State ↕</th>
+          <th onclick="sortTable(1)">Population (M) ↕</th>
+          <th onclick="sortTable(2)">Allocation (LMT) ↕</th>
+          <th onclick="sortTable(3)">Offtake (LMT) ↕</th>
+          <th onclick="sortTable(4)">Efficiency ↕</th>
+          <th onclick="sortTable(5)">Leakage ↕</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="stateTableBody"></tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+{% load static %}
+<script src="{% static 'dashboard/js/dashboard.js' %}"></script>
+{% endblock %}
